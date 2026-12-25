@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upwork Shield — Free Client Risk Scorer &amp; Anti-AI Pitch Chrome Extension</title>
+  <meta name="description" content="Stop wasting Upwork Connects on bad clients. 100% local BYOK Chrome extension (DeepSeek &amp; OpenAI) that scores client risk (0–100) and drafts 60–90 word human, anti-AI opening pitches in 1 click." />
+  <meta property="og:title" content="Upwork Shield — Stop Wasting Connects on Bad Clients" />
+  <meta property="og:description" content="100% local BYOK Chrome extension for Upwork freelancers: 0–100 client risk scoring, red-flag detection, and 60–90 word Anti-AI opening pitches." />
+  <meta property="og:image" content="./cover.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --green: #108a00;
+      --green-hover: #14a800;
+      --green-soft: #e9f5e8;
+      --ink: #001e00;
+      --muted: #516151;
+      --border: #d5e2d5;
+      --bg: #f7fbf7;
+      --surface: #ffffff;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 251, 247, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e3ece3;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--green-hover), var(--green));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 138, 0, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .btn-secondary:hover {
+      background: var(--green-soft);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13.5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid #c6e5c3;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subnote {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 42px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 30, 0, 0.1);
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    /* Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 30, 0, 0.03);
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Live Examples */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .example-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(0, 30, 0, 0.05);
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid #c6e5c3; }
+
+    .example-box h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .example-box ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: #2f3e2f;
+      margin-bottom: 12px;
+    }
+
+    .example-box li { margin-bottom: 6px; }
+
+    .pitch-quote {
+      background: #f8fbf8;
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: #1c2b1c;
+      line-height: 1.6;
+    }
+
+    /* Install Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step h4 { font-size: 15.5px; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
+    code {
+      background: #edf4ed;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: #0b4f00;
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(135deg, #0c2b0c 0%, #104908 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      margin: 24px 0 64px;
+    }
+
+    .cta-band h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cta-band p {
+      color: #cde3cb;
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-band .btn-primary {
+      background: #14a800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      border-top: 1px solid #e3ece3;
+      padding: 28px 0 42px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--green); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        Upwork Shield
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#examples">Real Examples</a>
+        <a href="#install">60s Install</a>
+        <a class="btn btn-primary btn-sm" href="https://mayzlight2.gumroad.com/l/upwork-shield" target="_blank" rel="noopener">Get Free ($0+)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">🛡️ v1.1.0 · 100% Local BYOK Chrome Extension</div>
+      <h1>Stop Wasting <span>Connects</span> on Bad Upwork Clients.</h1>
+      <p>
+        Instant 0–100 client risk scoring, hidden red-flag detection, and 60–90 word Anti-AI opening pitches tailored to your profile—running 100% locally with your own DeepSeek or OpenAI API key.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://mayzlight2.gumroad.com/l/upwork-shield" target="_blank" rel="noopener">
+          Download Free on Gumroad ($0+)
+        </a>
+        <a class="btn btn-secondary" href="#install">60-Second Install Guide</a>
+      </div>
+      <div class="hero-subnote">
+        Zero subscription · Zero backend servers · ~$0.0005 per job with DeepSeek · Chrome, Edge &amp; Brave
+      </div>
+      <img class="hero-banner" src="./cover.png" alt="Upwork Shield Chrome Extension preview showing 18/100 High Risk alert and 86-word Anti-AI opening pitch" />
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Built for Serious Upwork Freelancers</h2>
+      <p class="section-sub">No bloated SaaS fees. No automatic background scraping. Click only on the jobs you actually consider.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🚦</div>
+          <h3>0–100 Traffic-Light Risk Score</h3>
+          <p>Flags low hire rates, unverified payments, commission-only traps, and poor Connects ROI before you spend 12–20 Connects.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✍️</div>
+          <h3>60–90 Word Anti-AI Pitch</h3>
+          <p>Strictly bans robotic AI clichés ("I am thrilled", "As an experienced...", "delve", "leverage") and ends with a sharp diagnostic question.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>My Profile Proof Points (v1.1)</h3>
+          <p>Save 1–2 lines about your niche and best client result—Upwork Shield naturally weaves 1 relevant proof point into every opener.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Dirt-Cheap BYOK</h3>
+          <p>Built-in presets for DeepSeek (~$0.0005/job), OpenAI, OpenRouter, or any OpenAI-compatible endpoint. $1 lasts ~2,000 analyses.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💾</div>
+          <h3>0-Token Local Cache</h3>
+          <p>Re-opening an already analyzed job loads your saved risk card instantly from <code>chrome.storage.local</code> without spending another token.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>100% Privacy First</h3>
+          <p>Zero backend, zero telemetry, zero tracking. Your API key and profile stay exclusively inside your local browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2 class="section-title">Tested on Live Upwork Jobs</h2>
+      <p class="section-sub">Real output from Upwork Shield + DeepSeek (<code>deepseek-chat</code>, ~1.0s latency).</p>
+      <div class="examples-grid">
+        <div class="example-box">
+          <span class="example-tag tag-red">🔴 Score: 18 / 100 · High Risk</span>
+          <h3>Commission-Only Lead Gen (12% of Closed Jobs)</h3>
+          <ul>
+            <li><strong>Red Flag 1:</strong> 100% commission-only, zero hourly/upfront pay, freelancer funds own ad spend.</li>
+            <li><strong>Red Flag 2:</strong> Unverified payment history &amp; zero client spend visibility.</li>
+            <li><strong>Verdict:</strong> Skip Connects — extreme downside risk and poor ROI.</li>
+          </ul>
+        </div>
+        <div class="example-box">
+          <span class="example-tag tag-green">✍️ Anti-AI Pitch · 86 Words · 1.0s</span>
+          <h3>Jewelry Shopify Website Design Specialist</h3>
+          <div class="pitch-quote">
+            “Jewelry stores live or die on the product page: macro shots, ring sizing, and a cart flow that doesn't stall on mobile. Most Shopify builds treat that page like any other template, which is exactly where jewelry brands leak sales.<br /><br />
+            I'd start with your theme's product template, tighten the gallery and variant logic in Liquid, and keep apps lean so mobile stays fast. Custom code only where it earns its place.<br /><br />
+            What's the current store URL, and is it a theme rebuild or a fresh setup?”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="section-title">Install in 60 Seconds</h2>
+      <p class="section-sub">Works on Chrome, Edge, Brave, and Arc with zero account lock-in.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Download &amp; Unzip</h4>
+          <p>Grab <code>upwork-shield-v1.1.0.zip</code> free on Gumroad and extract it to a permanent folder.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Load Unpacked</h4>
+          <p>Open <code>chrome://extensions/</code>, toggle <strong>Developer mode</strong> ON, click <strong>Load unpacked</strong>, and select the folder.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Paste API Key</h4>
+          <p>Click the Upwork Shield icon, choose DeepSeek or OpenAI, paste your key, add your <strong>My Profile</strong> blurb, and click <strong>Save</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Browse &amp; Win</h4>
+          <p>Open any Upwork job page or slide-over drawer and click <strong>Analyze Client Risk</strong> or <strong>Draft Anti-AI Pitch</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <h2>Save Your Next 50 Connects</h2>
+      <p>Pay What You Want ($0+) on Gumroad. Try it free on your very next Upwork session.</p>
+      <a class="btn btn-primary" href="https://mayzlight2.gumroad.com/l/upwork-shield" target="_blank" rel="noopener">
+        Get Upwork Shield Free ($0+) →
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Upwork Shield v1.1.0 · 100% Local BYOK Chrome Extension ·
+      <a href="https://mayzlight2.gumroad.com/l/upwork-shield" target="_blank" rel="noopener">Gumroad</a> ·
+      <a href="../PRIVACY.md">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,503 @@
+/* Upwork Shield — Scoped Injected Card Styles (prefix: uws-) */
+
+.uws-card {
+  all: initial;
+  display: block;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #001e00;
+  background: #ffffff;
+  border: 1px solid #d5e0d5;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 30, 0, 0.06);
+  margin: 0 0 18px 0;
+  overflow: hidden;
+  line-height: 1.45;
+  font-size: 13px;
+  max-width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.uws-card *,
+.uws-card *::before,
+.uws-card *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.uws-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: linear-gradient(180deg, #f9fbf9 0%, #f2f7f2 100%);
+  border-bottom: 1px solid #e4ebe4;
+}
+
+.uws-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.uws-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #108a00;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uws-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.uws-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #001e00;
+  letter-spacing: -0.01em;
+}
+
+.uws-badge-local {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #108a00;
+  background: #e9f5e8;
+  border: 1px solid #cbe6c8;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.uws-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.uws-icon-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #5e6d55;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  padding: 0;
+}
+
+.uws-icon-btn:hover {
+  background: #e4ebe4;
+  color: #001e00;
+}
+
+/* Body */
+.uws-body {
+  padding: 13px 14px 14px;
+}
+
+.uws-card.uws-collapsed .uws-body {
+  display: none;
+}
+
+/* Snapshot strip */
+.uws-snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.uws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #3d4a3d;
+  background: #f5f7f5;
+  border: 1px solid #e4ebe4;
+  border-radius: 6px;
+  padding: 3px 8px;
+  max-width: 100%;
+}
+
+.uws-chip-label {
+  color: #6b7a6b;
+  font-weight: 500;
+}
+
+.uws-chip-value {
+  color: #001e00;
+  font-weight: 600;
+}
+
+.uws-chip-ok .uws-chip-value {
+  color: #108a00;
+}
+
+.uws-chip-warn .uws-chip-value {
+  color: #b45309;
+}
+
+/* Action buttons */
+.uws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.uws-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  line-height: 1.2;
+}
+
+.uws-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.uws-btn-primary {
+  background: #108a00;
+  color: #ffffff;
+  border-color: #108a00;
+}
+
+.uws-btn-primary:hover:not(:disabled) {
+  background: #14a800;
+  border-color: #14a800;
+}
+
+.uws-btn-secondary {
+  background: #ffffff;
+  color: #108a00;
+  border-color: #108a00;
+}
+
+.uws-btn-secondary:hover:not(:disabled) {
+  background: #f2f9f1;
+}
+
+.uws-btn-ghost {
+  background: #f5f7f5;
+  color: #3d4a3d;
+  border-color: #d5e0d5;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.uws-btn-ghost:hover:not(:disabled) {
+  background: #e9efe9;
+  color: #001e00;
+}
+
+/* Skeleton Loader */
+.uws-skeleton-wrap {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f9fbf9;
+  border: 1px solid #e4ebe4;
+}
+
+.uws-skeleton-row {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e7eee7 25%, #f3f7f3 50%, #e7eee7 75%);
+  background-size: 200% 100%;
+  animation: uws-shimmer 1.25s infinite linear;
+  margin-bottom: 8px;
+}
+
+.uws-skeleton-row:last-child {
+  margin-bottom: 0;
+}
+
+.uws-skeleton-w40 { width: 40%; height: 16px; }
+.uws-skeleton-w85 { width: 85%; }
+.uws-skeleton-w65 { width: 65%; }
+
+@keyframes uws-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.uws-loading-note {
+  font-size: 11.5px;
+  color: #5e6d55;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Error Box */
+.uws-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uws-error-title {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uws-error-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Risk Result Panel */
+.uws-result {
+  margin-top: 13px;
+  border-radius: 10px;
+  border: 1px solid #e4ebe4;
+  background: #fcfdfc;
+  padding: 12px 13px;
+}
+
+.uws-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.uws-score-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uws-score-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+
+.uws-level-green .uws-score-circle {
+  background: #ecfdf3;
+  color: #067647;
+  border-color: #10b981;
+}
+
+.uws-level-yellow .uws-score-circle {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #f59e0b;
+}
+
+.uws-level-red .uws-score-circle {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #ef4444;
+}
+
+.uws-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.uws-level-green .uws-status-pill {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.uws-level-yellow .uws-status-pill {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.uws-level-red .uws-status-pill {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.uws-meta-text {
+  font-size: 11px;
+  color: #6b7a6b;
+}
+
+.uws-verdict {
+  font-size: 13px;
+  font-weight: 600;
+  color: #001e00;
+  background: #f4f7f4;
+  border-left: 3px solid #108a00;
+  padding: 8px 10px;
+  border-radius: 0 7px 7px 0;
+  margin-bottom: 10px;
+}
+
+.uws-level-yellow .uws-verdict {
+  border-left-color: #f59e0b;
+  background: #fffdf5;
+}
+
+.uws-level-red .uws-verdict {
+  border-left-color: #ef4444;
+  background: #fff8f8;
+}
+
+.uws-flags-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .uws-flags-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.uws-flag-box {
+  background: #ffffff;
+  border: 1px solid #e8eee8;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.uws-flag-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.uws-flag-heading-red {
+  color: #b91c1c;
+}
+
+.uws-flag-heading-green {
+  color: #067647;
+}
+
+.uws-flag-list {
+  margin: 0;
+  padding-left: 15px;
+  font-size: 12px;
+  color: #2c3a2c;
+}
+
+.uws-flag-list li {
+  margin-bottom: 3px;
+}
+
+.uws-flag-list li:last-child {
+  margin-bottom: 0;
+}
+
+.uws-flag-empty {
+  font-size: 12px;
+  color: #7c8b7c;
+  font-style: italic;
+}
+
+/* Pitch Panel */
+.uws-pitch-panel {
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #d5e0d5;
+  background: #f9fbf9;
+  padding: 11px 12px;
+}
+
+.uws-pitch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.uws-pitch-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #001e00;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uws-word-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5e6d55;
+  background: #e9efe9;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.uws-pitch-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uws-pitch-text {
+  margin: 0;
+  padding: 10px 11px;
+  background: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #111827;
+  white-space: pre-wrap;
+  user-select: text;
+}
