@@ -659,6 +659,10 @@
         </div>
         <div class="uws-risk-slot"></div>
         <div class="uws-pitch-slot"></div>
+        <div class="uws-pro-foot">
+          <span>Want custom pitch templates &amp; auto-filtering?</span>
+          <a href="https://mayzlight2.gumroad.com/" target="_blank" rel="noopener noreferrer">Get Pro →</a>
+        </div>
       </div>
     `;
 
