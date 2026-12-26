@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Upwork Shield — Client Risk & Pitch Assistant",
   "short_name": "Upwork Shield",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Local-first BYOK AI assistant for Upwork: instant client risk scoring, red-flag detection, and anti-AI pitch drafting.",
   "permissions": [
     "storage",

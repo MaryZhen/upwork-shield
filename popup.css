@@ -124,6 +124,28 @@ body {
   color: var(--uws-muted);
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.get-key-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--uws-green);
+  text-decoration: none;
+}
+
+.get-key-link:hover {
+  text-decoration: underline;
+}
+
+.get-key-link.hidden {
+  display: none;
+}
+
 input[type="text"],
 input[type="password"],
 input[type="url"],

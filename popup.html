@@ -30,8 +30,9 @@
         <div class="field">
           <label for="provider">LLM 服务商预设</label>
           <select id="provider" name="provider">
+            <option value="gemini">Google Gemini (Free Tier · 免费额度推荐)</option>
+            <option value="deepseek">DeepSeek (DeepSeek-V3 / R1 · 超低价)</option>
             <option value="openai">OpenAI (GPT-4o-mini / GPT-4o)</option>
-            <option value="deepseek">DeepSeek (DeepSeek-V3 / R1)</option>
             <option value="openrouter">OpenRouter (多模型聚合)</option>
             <option value="custom">Custom (兼容 OpenAI 接口)</option>
           </select>
@@ -40,7 +41,18 @@
         <!-- API Key -->
         <div class="field">
           <label for="apiKey">
-            API Key
+            <span class="label-row">
+              <span>API Key</span>
+              <a
+                id="getKeyLink"
+                class="get-key-link"
+                href="https://aistudio.google.com/apikey"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                30 秒免费获取 Key →
+              </a>
+            </span>
             <span class="hint">仅保存在本地浏览器，不经过任何第三方服务器</span>
           </label>
           <div class="input-group">
@@ -145,7 +157,7 @@
     </main>
 
     <footer class="footer">
-      <span>v1.1.0 · 100% Local Storage</span>
+      <span>v1.1.1 · 100% Local Storage</span>
       <span>Zero Backend · Privacy First</span>
     </footer>
   </div>

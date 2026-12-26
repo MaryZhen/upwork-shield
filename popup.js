@@ -6,15 +6,26 @@
 const STORAGE_SETTINGS_KEY = "uws_settings";
 
 const PROVIDER_PRESETS = {
-  openai: {
-    baseUrl: "https://api.openai.com/v1",
-    defaultModel: "gpt-4o-mini",
-    suggestions: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"]
+  gemini: {
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    defaultModel: "gemini-2.5-flash",
+    suggestions: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"],
+    keyUrl: "https://aistudio.google.com/apikey",
+    keyLabel: "30 秒免费获取 Gemini Key →"
   },
   deepseek: {
     baseUrl: "https://api.deepseek.com/v1",
     defaultModel: "deepseek-chat",
-    suggestions: ["deepseek-chat", "deepseek-reasoner"]
+    suggestions: ["deepseek-chat", "deepseek-reasoner"],
+    keyUrl: "https://platform.deepseek.com/api_keys",
+    keyLabel: "获取 DeepSeek Key →"
+  },
+  openai: {
+    baseUrl: "https://api.openai.com/v1",
+    defaultModel: "gpt-4o-mini",
+    suggestions: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
+    keyUrl: "https://platform.openai.com/api-keys",
+    keyLabel: "获取 OpenAI Key →"
   },
   openrouter: {
     baseUrl: "https://openrouter.ai/api/v1",
@@ -23,12 +34,16 @@ const PROVIDER_PRESETS = {
       "openai/gpt-4o-mini",
       "anthropic/claude-3.5-haiku",
       "deepseek/deepseek-chat"
-    ]
+    ],
+    keyUrl: "https://openrouter.ai/keys",
+    keyLabel: "获取 OpenRouter Key →"
   },
   custom: {
     baseUrl: "",
     defaultModel: "",
-    suggestions: []
+    suggestions: [],
+    keyUrl: "",
+    keyLabel: ""
   }
 };
 
@@ -36,6 +51,7 @@ const els = {
   form: document.getElementById("settings-form"),
   provider: document.getElementById("provider"),
   apiKey: document.getElementById("apiKey"),
+  getKeyLink: document.getElementById("getKeyLink"),
   toggleKeyBtn: document.getElementById("toggleKeyBtn"),
   baseUrl: document.getElementById("baseUrl"),
   model: document.getElementById("model"),
@@ -56,6 +72,18 @@ function showStatus(type, message) {
 function hideStatus() {
   els.statusBox.className = "status-box hidden";
   els.statusBox.textContent = "";
+}
+
+function updateGetKeyLink(providerKey) {
+  if (!els.getKeyLink) return;
+  const preset = PROVIDER_PRESETS[providerKey] || PROVIDER_PRESETS.custom;
+  if (preset.keyUrl) {
+    els.getKeyLink.href = preset.keyUrl;
+    els.getKeyLink.textContent = preset.keyLabel || "获取 API Key →";
+    els.getKeyLink.classList.remove("hidden");
+  } else {
+    els.getKeyLink.classList.add("hidden");
+  }
 }
 
 function renderModelSuggestions(providerKey) {
@@ -89,10 +117,10 @@ function readFormConfig() {
 async function loadSettings() {
   const stored = await chrome.storage.local.get(STORAGE_SETTINGS_KEY);
   const cfg = {
-    provider: "openai",
+    provider: "gemini",
     apiKey: "",
-    baseUrl: PROVIDER_PRESETS.openai.baseUrl,
-    model: PROVIDER_PRESETS.openai.defaultModel,
+    baseUrl: PROVIDER_PRESETS.gemini.baseUrl,
+    model: PROVIDER_PRESETS.gemini.defaultModel,
     tone: "direct",
     language: "zh",
     userProfile: "",
@@ -108,6 +136,7 @@ async function loadSettings() {
   els.userProfile.value = cfg.userProfile || "";
 
   renderModelSuggestions(els.provider.value);
+  updateGetKeyLink(els.provider.value);
 }
 
 els.provider.addEventListener("change", () => {
@@ -118,6 +147,7 @@ els.provider.addEventListener("change", () => {
     els.model.value = preset.defaultModel;
   }
   renderModelSuggestions(key);
+  updateGetKeyLink(key);
   hideStatus();
 });
 
